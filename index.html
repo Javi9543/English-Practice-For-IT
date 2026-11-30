@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Practise IT</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <span class="logo" onclick="volverInicio()"
+          >English Practise For IT students</span
+        >
+        <a class="nav-link" onclick="abrirGlosario()">Glossary</a>
+      </div>
+    </header>
+
+    <main class="contenido">
+      <!-- ========== INICIO ========== -->
+      <section id="inicio">
+        <h1>Topics Fot Learning</h1>
+        <p>Choose a topic for studying it's theory and practise it.</p>
+        <div id="listaEstructuras"></div>
+      </section>
+
+      <!-- ========== ESTRUCTURA (3 pestañas) ========== -->
+      <section id="estructura" class="hidden">
+        <button class="link-back" onclick="volverInicio()">← Back</button>
+        <h2 id="tituloEstructura"></h2>
+
+        <div class="tabs">
+          <button class="tab" id="tabTeoria" onclick="mostrarTab('teoria')">
+            Theory
+          </button>
+          <button
+            class="tab"
+            id="tabFlashcards"
+            onclick="mostrarTab('flashcards')"
+          >
+            Flashcards
+          </button>
+          <button class="tab" id="tabQuiz" onclick="mostrarTab('quiz')">
+            Quiz
+          </button>
+        </div>
+
+        <!-- Apartado Teoría -->
+        <div id="panelTeoria"></div>
+
+        <!-- Apartado Flashcards -->
+        <div id="panelFlashcards" class="hidden">
+          <div class="flashcard" id="flashcard" onclick="voltear()"></div>
+          <p class="fc-hint">Click the card to flip it</p>
+          <div class="fc-nav">
+            <button class="btn" onclick="fcAnterior()">← Previous</button>
+            <button class="btn" onclick="fcSiguiente()">Next →</button>
+          </div>
+        </div>
+
+        <!-- Apartado Quiz -->
+        <div id="panelQuiz" class="hidden">
+          <p class="meta" id="progreso"></p>
+          <h2 id="enunciado"></h2>
+          <div id="opciones"></div>
+          <div id="feedback" class="feedback hidden"></div>
+          <button
+            class="btn-primary hidden"
+            id="btnSiguiente"
+            onclick="siguiente()"
+          >
+            Next
+          </button>
+          <div id="resultado" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- ========== GLOSARIO ========== -->
+      <section id="glosario" class="hidden">
+        <button class="link-back" onclick="volverInicio()">← Back</button>
+        <h2>English for IT Glossary</h2>
+        <p>Key IT terms with their Spanish translation and definition.</p>
+        <input
+          id="buscador"
+          class="glos-search"
+          type="text"
+          placeholder="Search a term (English or Spanish)..."
+          oninput="pintarGlosario(this.value)"
+        />
+        <div id="listaGlosario"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Project made by Javier Muñoz and Juan Antonio
+    </footer>
+
+    <!-- El orden importa: primero los datos, luego la lógica -->
+    <script src="js/preguntas.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1e3a8a;
+  --navy-dark: #172b63;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --border: #cbd5e1;
+  --panel: #f8fafc;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #fff;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Cabecera ===== */
+.site-header { background: var(--navy); color: #fff; }
+.site-header .inner {
+  max-width: 860px; margin: 0 auto; padding: 18px 24px;
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+}
+.logo { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 700; cursor: pointer; }
+.tagline { font-size: 13px; color: #c7d2fe; }
+.nav-link {
+  margin-left: auto; color: #fff; font-size: 14px; font-weight: 600;
+  cursor: pointer; border-bottom: 1px solid transparent;
+}
+.nav-link:hover { border-bottom-color: #fff; }
+
+/* ===== Contenido a ancho completo ===== */
+.contenido { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 32px 24px 60px; }
+
+/* ===== Pie ===== */
+.site-footer {
+  border-top: 1px solid var(--line); background: var(--panel);
+  color: var(--muted); font-size: 13px; text-align: center; padding: 18px;
+}
+
+/* ===== Textos ===== */
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px; color: var(--navy); margin-bottom: 8px;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px; color: var(--ink); margin-bottom: 16px;
+}
+p { line-height: 1.55; margin-bottom: 14px; color: #475569; }
+
+.grupo-titulo {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--navy); font-weight: 700; margin: 20px 0 8px;
+  padding-bottom: 4px; border-bottom: 1px solid var(--line);
+}
+.grupo-titulo:first-of-type { margin-top: 8px; }
+
+/* ===== Lista de temas (tipo índice) ===== */
+.tema {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: 14px 6px;
+  background: none; border: none; border-bottom: 1px solid var(--line);
+  font-family: inherit; font-size: 16px; color: var(--ink);
+  cursor: pointer; text-align: left; transition: .15s;
+}
+.tema::after { content: "→"; color: var(--muted); }
+.tema:hover { color: var(--navy); background: var(--panel); padding-left: 12px; }
+.tema:hover::after { color: var(--navy); }
+
+/* ===== Botones ===== */
+.btn {
+  display: block; width: 100%;
+  padding: 12px 14px; margin-bottom: 8px;
+  border: 1px solid var(--border); background: #fff;
+  color: var(--ink); font-family: inherit;
+  border-radius: 6px; font-size: 15px;
+  cursor: pointer; text-align: left; transition: .15s;
+}
+.btn:hover { border-color: var(--navy); background: var(--panel); }
+
+.btn-primary {
+  display: block; width: 100%; padding: 12px 14px;
+  background: var(--navy); color: #fff; border: 1px solid var(--navy);
+  border-radius: 6px; font-family: inherit; font-size: 15px;
+  text-align: center; font-weight: 600; cursor: pointer;
+}
+.btn-primary:hover { background: var(--navy-dark); border-color: var(--navy-dark); }
+
+.btn.correct   { background: #f0fdf4; border-color: #15803d; color: #166534; }
+.btn.incorrect { background: #fef2f2; border-color: #b91c1c; color: #991b1b; }
+.btn:disabled  { cursor: default; }
+
+.link-back {
+  background: none; border: none; color: var(--navy);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  margin-bottom: 14px; padding: 0;
+}
+
+/* ===== Pestañas (estilo subrayado) ===== */
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 2px solid var(--line); }
+.tab {
+  flex: 1; padding: 10px 6px; margin-bottom: -2px;
+  background: none; border: none; border-bottom: 3px solid transparent;
+  color: var(--muted); cursor: pointer;
+  font-size: 14px; font-weight: 600; font-family: inherit;
+}
+.tab:hover { color: var(--navy); }
+.tab.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+/* ===== Teoría ===== */
+.teoria h3 { font-family: Georgia, serif; font-size: 16px; color: var(--navy); margin: 16px 0 6px; }
+.teoria ul { margin: 0 0 6px 18px; }
+.teoria li { line-height: 1.55; color: #475569; margin-bottom: 5px; }
+
+/* ===== Flashcards ===== */
+.flashcard {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+  padding: 34px 20px; text-align: center; min-height: 140px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; line-height: 1.45; white-space: pre-line;
+  cursor: pointer; user-select: none; margin-bottom: 12px; color: var(--ink);
+}
+.fc-hint { text-align: center; font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+.fc-nav { display: flex; gap: 10px; }
+.fc-nav button { flex: 1; text-align: center; }
+
+/* ===== Quiz ===== */
+.meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; text-transform: uppercase; letter-spacing: .05em; }
+
+.feedback { padding: 12px 14px; border-radius: 6px; margin: 14px 0; font-size: 15px; line-height: 1.45; }
+.feedback.ok  { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.feedback.bad { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+.score { font-family: Georgia, serif; font-size: 44px; font-weight: 700; color: var(--navy); text-align: center; margin: 10px 0; }
+.mistake { background: #fafafa; border-left: 3px solid #b91c1c; padding: 10px 12px; border-radius: 4px; margin-bottom: 10px; font-size: 14px; }
+.mistake b { color: #991b1b; }
+
+/* ===== Glosario ===== */
+.glos-search {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 15px; font-family: inherit; margin-bottom: 8px;
+}
+.glos-search:focus { outline: none; border-color: var(--navy); }
+.glos-letra {
+  font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: var(--navy);
+  margin: 22px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--line);
+}
+.glos-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.glos-term { font-weight: 700; color: var(--ink); }
+.glos-es { font-weight: 400; color: var(--muted); font-style: italic; }
+.glos-def { color: #475569; font-size: 15px; line-height: 1.5; margin-top: 3px; }
+
+/* ===== Utilidades ===== */
+.hidden { display: none; }
